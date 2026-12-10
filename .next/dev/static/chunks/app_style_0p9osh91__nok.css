@@ -1,0 +1,845 @@
+/* [project]/app/style.css [app-client] (css) */
+:root {
+  --lightningcss-light: ;
+  --lightningcss-dark: initial;
+  color-scheme: dark;
+  --night: #121e20;
+  --ice: #b9eadf;
+  --mist: #b6c7c4;
+  --rule: #385251;
+  --surface: #1a2a2c;
+  --paper: var(--night);
+  --sheet: var(--surface);
+  --ink: #f0f6ef;
+  --muted: var(--mist);
+  --line: var(--rule);
+  --accent: var(--ice);
+  --nav: var(--night);
+  --mono: ui-monospace, "IBM Plex Mono", Consolas, monospace;
+  font-family: Arial, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+p, small {
+  color: var(--muted);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline-offset: 3px;
+  outline: 2px solid #e9aa78;
+}
+
+.shell {
+  min-height: 100vh;
+}
+
+.top {
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+  background: var(--sheet);
+  font: .84rem var(--mono);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 30px;
+  display: grid;
+  position: sticky;
+  top: 0;
+}
+
+.brand {
+  letter-spacing: -.05em;
+  align-items: center;
+  gap: 9px;
+  font: 750 1.23rem Arial, sans-serif;
+  display: flex;
+}
+
+.brandIcon {
+  width: 35px;
+  height: 35px;
+  color: var(--ice);
+  background: none;
+  border: 1px solid #57837a;
+  flex: none;
+  place-items: center;
+  display: grid;
+}
+
+.headerIsland {
+  background: var(--nav);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  display: flex;
+}
+
+.headerIsland button {
+  border-radius: inherit;
+  min-height: 37px;
+  color: inherit;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  font-size: .88rem;
+  display: flex;
+}
+
+.headerIsland button:hover {
+  background: #293b3d;
+}
+
+.headerIsland button[aria-current="page"] {
+  color: var(--ice);
+  background: #2a4845;
+}
+
+.account {
+  justify-self: end;
+  align-items: center;
+  gap: 7px;
+  display: flex;
+}
+
+.heading, .sectionHead, .filters, .chamberTop, .capacity, .dialogHead, .actions {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 5px 8px;
+  font-size: .75rem;
+}
+
+.content {
+  max-width: 1292px;
+  margin: auto;
+  padding: 32px 30px;
+}
+
+.heading {
+  margin-bottom: 24px;
+}
+
+.heading h1 {
+  letter-spacing: -.07em;
+  font-size: clamp(1.95rem, 4vw, 3.24rem);
+  line-height: 1;
+}
+
+.heading p {
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+.primary, .secondary, .icon {
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
+  white-space: nowrap;
+  border-radius: 2px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: .86rem;
+  font-weight: 650;
+  display: inline-flex;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #152923;
+}
+
+.primary:hover {
+  background: #d6f7ed;
+}
+
+.secondary:hover, .icon:hover {
+  background: #293b3d;
+}
+
+.icon {
+  padding: 6px;
+}
+
+.panel, .stat {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+}
+
+.panel, .stats {
+  margin-bottom: 22px;
+}
+
+.sectionHead {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 17px;
+}
+
+.sectionHead h2, dialog h2 {
+  letter-spacing: -.04em;
+  font-size: 1.19rem;
+}
+
+.sectionHead p {
+  margin-top: 5px;
+  font-size: .87rem;
+}
+
+.capacityLayout {
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .33fr);
+  gap: 0;
+  display: grid;
+}
+
+.chambers {
+  background: var(--line);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  display: grid;
+}
+
+.chamber {
+  background: var(--sheet);
+  padding: 16px 17px;
+}
+
+.chamber h3 {
+  font-size: 1rem;
+}
+
+.temperature {
+  font: .82rem var(--mono);
+  white-space: nowrap;
+  align-items: center;
+  gap: 5px;
+  display: inline-flex;
+}
+
+.chamberFree {
+  margin-top: 14px;
+}
+
+.chamberFree strong {
+  font: 700 1.28rem var(--mono);
+  letter-spacing: -.04em;
+}
+
+.chamberFree span {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+progress {
+  appearance: none;
+  color: #8fc6b5;
+  background: #142426;
+  border: 0;
+  width: 100%;
+  height: 8px;
+  margin: 9px 0;
+  display: block;
+}
+
+progress::-webkit-progress-bar {
+  background: #142426;
+}
+
+progress::-webkit-progress-value {
+  background: #8fc6b5;
+}
+
+progress::-moz-progress-bar {
+  background: #8fc6b5;
+}
+
+progress.warning::-webkit-progress-value {
+  background: #e9aa78;
+}
+
+progress.warning::-moz-progress-bar {
+  background: #e9aa78;
+}
+
+.capacity {
+  font: .75rem var(--mono);
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.nearCapacity {
+  color: #f0b88d;
+}
+
+.facility {
+  border-left: 1px solid var(--line);
+  background: #203334;
+  padding: 17px;
+}
+
+.facilityLabel {
+  font-size: .88rem;
+  display: block;
+}
+
+.facilityTotal {
+  font: 700 clamp(1.15rem,2vw,1.7rem) var(--mono);
+  letter-spacing: -.06em;
+  margin-top: 8px;
+  display: block;
+}
+
+.facilityUsage {
+  font: .78rem var(--mono);
+  color: var(--muted);
+}
+
+.facility dl {
+  margin: 15px 0 0;
+}
+
+.facility dl div {
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 8px 0;
+  font-size: .8rem;
+  display: flex;
+}
+
+.facility dt {
+  color: var(--muted);
+}
+
+.facility dd {
+  font: 700 .8rem var(--mono);
+  margin: 0;
+}
+
+.tableWrap {
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  width: 100%;
+  font-size: .87rem;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 13px;
+}
+
+th:first-child, td:first-child {
+  padding-left: 17px;
+}
+
+th {
+  font: 650 .75rem var(--mono);
+  color: #c6dbd4;
+  background: #213436;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #243839;
+}
+
+td small {
+  font: .74rem var(--mono);
+  margin-top: 3px;
+  display: block;
+}
+
+.status {
+  font: .74rem var(--mono);
+  border: 1px solid #526c68;
+  padding: 3px 6px;
+  display: inline-block;
+}
+
+.status.active {
+  color: var(--ice);
+  background: #2a4845;
+  border-color: #57837a;
+}
+
+.report {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  display: grid;
+}
+
+.stat {
+  padding: 15px 17px;
+}
+
+.stat strong {
+  font: 700 1.5rem var(--mono);
+  margin: 7px 0;
+  display: block;
+}
+
+.search {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  display: flex;
+}
+
+.search input {
+  background: none;
+  border: 0;
+  width: 135px;
+  padding: 8px 0;
+}
+
+.empty {
+  padding: 16px 17px;
+}
+
+.notice {
+  background: #203334;
+  border: 1px solid #527068;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 10px 13px;
+  display: flex;
+}
+
+dialog {
+  background: var(--sheet);
+  width: min(92vw, 460px);
+  color: var(--ink);
+  border: 1px solid #527068;
+  padding: 22px;
+}
+
+dialog::backdrop {
+  background: #0b1417c7;
+}
+
+dialog form {
+  gap: 14px;
+  display: grid;
+}
+
+dialog label {
+  gap: 6px;
+  font-size: .87rem;
+  display: grid;
+}
+
+dialog input, select {
+  background: var(--sheet);
+  width: 100%;
+  color: var(--ink);
+  border: 1px solid #526c68;
+  padding: 8px;
+  font-size: .875rem;
+}
+
+.formRow {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  display: grid;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+.error {
+  color: #ffb3a7;
+}
+
+@media (max-width: 900px) {
+  .capacityLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .facility {
+    border-left: none;
+    border-bottom: 1px solid var(--line);
+    grid-row: 1;
+  }
+
+  .facility dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    display: grid;
+  }
+
+  .facility dl div {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    display: block;
+  }
+
+  .top {
+    padding: 0 13px;
+  }
+
+  .content {
+    padding: 22px 12px;
+  }
+
+  .heading, .sectionHead, .filters {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .filters select {
+    width: auto;
+  }
+
+  .chamber {
+    padding: 11px;
+  }
+
+  .chamberTop {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sectionHead {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 790px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+
+  .account {
+    grid-area: 1 / 2;
+  }
+
+  .headerIsland {
+    grid-area: 2 / 1 / auto / 3;
+    justify-self: center;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .headerIsland {
+    gap: 0;
+  }
+
+  .headerIsland button {
+    padding-inline: clamp(4px, 1.32vw, 7px);
+    font-size: clamp(.69rem, 2.8vw, .83rem);
+  }
+
+  .headerIsland svg {
+    display: none;
+  }
+}
+
+a.primary, a.secondary {
+  text-decoration: none;
+}
+
+.authShell {
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+}
+
+.authPanel {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  width: min(100%, 420px);
+  padding: 25px;
+}
+
+.authPanel h1 {
+  letter-spacing: -.045em;
+  margin-top: 24px;
+  font-size: 1.7rem;
+}
+
+.authPanel p {
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.authPanel .primary, .authPanel .secondary {
+  margin-top: 18px;
+}
+
+.recordActions {
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+
+.chamberEdit {
+  margin-top: 13px;
+}
+
+.backToSite {
+  color: var(--muted);
+  margin-top: 15px;
+  font-size: .88rem;
+  display: inline-block;
+}
+
+a.brand {
+  color: inherit;
+  justify-self: start;
+  text-decoration: none;
+}
+
+.authShell {
+  background: var(--night);
+}
+
+.authPanel {
+  border-color: #466762;
+}
+
+.chamber {
+  background: #243537;
+}
+
+.status.reserved {
+  color: #f4d6a5;
+  background: #363b31;
+  border-color: #716044;
+}
+
+.status.cancelled {
+  color: #ffb3a7;
+}
+
+@media (max-width: 500px) {
+  .headerIsland button {
+    padding-inline: clamp(3px, 1.15vw, 6px);
+    font-size: clamp(.63rem, 2.4vw, .8rem);
+  }
+}
+
+dialog:has(.bookingBilling) {
+  width: min(94vw, 690px);
+}
+
+.bookingBilling {
+  gap: 14px;
+  display: grid;
+}
+
+.billingDetails {
+  background: var(--night);
+  border: 1px solid var(--rule);
+  margin: 0;
+  padding: 0 12px;
+}
+
+.billingDetails div {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  display: flex;
+}
+
+.billingDetails div + div {
+  border-top: 1px solid var(--rule);
+}
+
+.billingDetails dt {
+  color: var(--mist);
+}
+
+.billingDetails dd {
+  text-align: right;
+  margin: 0;
+  font-weight: 700;
+}
+
+dialog textarea {
+  background: var(--sheet);
+  width: 100%;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+  border: 1px solid #526c68;
+  padding: 8px;
+}
+
+.customerContact {
+  border-bottom: 1px solid var(--rule);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 15px 17px;
+  display: grid;
+}
+
+.customerContact dt {
+  color: var(--mist);
+  font-size: .85rem;
+}
+
+.customerContact dd {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  margin: 4px 0 0;
+}
+
+.chamberRate {
+  color: var(--mist);
+  margin-top: 10px;
+  font-size: .85rem;
+}
+
+dialog {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+
+.sectionHead > :first-child {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.recordActions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 790px) {
+  .top {
+    padding-block: 8px;
+  }
+
+  .headerIsland {
+    scrollbar-width: thin;
+    overflow-x: auto;
+  }
+
+  .headerIsland button {
+    flex-shrink: 0;
+  }
+}
+
+.adminManagement {
+  padding: 15px 17px;
+}
+
+.adminManagement summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.adminManagement p, .adminManagement form, .adminManagement .tableWrap {
+  margin-top: 12px;
+}
+
+.adminManagement form {
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  display: flex;
+}
+
+.adminManagement label {
+  gap: 6px;
+  min-width: min(100%, 260px);
+  display: grid;
+}
+
+.adminManagement input {
+  background: var(--night);
+  width: 100%;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 8px;
+}
+
+.loginForm {
+  gap: 12px;
+  margin-top: 17px;
+  display: grid;
+}
+
+.loginForm label {
+  gap: 6px;
+  display: grid;
+}
+
+.loginForm input {
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 9px;
+}
+
+.loginForm .primary {
+  justify-self: start;
+  margin-top: 0;
+}
+
+.ownerTop {
+  grid-template-columns: 1fr auto;
+}
+
+/*# sourceMappingURL=app_style_0p9osh91__nok.css.map*/
